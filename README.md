@@ -7,8 +7,8 @@
 
   A fun web application that generates random Dota 2 hero picks with viable item builds for early, mid, and late game phases.
 
-  [![Live Demo](https://img.shields.io/badge/demo-live-success?style=for-the-badge)](https://dotarng-56b23.web.app/)
-  [![Patch](https://img.shields.io/badge/patch-7.40-green?style=for-the-badge)](https://dotarng-56b23.web.app/)
+  [![Live Demo](https://img.shields.io/badge/demo-live-success?style=for-the-badge)](https://dotarng.com/)
+  [![Patch](https://img.shields.io/badge/patch-7.40-green?style=for-the-badge)](https://dotarng.com/)
 </div>
 
 ---
