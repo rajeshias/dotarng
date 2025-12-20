@@ -13,6 +13,74 @@
   margin-bottom: 40px;
 }
 
+.header-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.app-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.app-logo:hover {
+  transform: scale(1.05);
+}
+
+.patch-version {
+  font-size: 0.9rem;
+  color: #4ade80;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: rgba(74, 222, 128, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.github-link {
+  color: #b0b0b0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.github-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
 .app-header h1 {
   font-size: 3rem;
   margin-bottom: 10px;
@@ -207,8 +275,37 @@
 }
 
 @media (max-width: 768px) {
+  .header-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+  }
+
+  .header-left {
+    justify-content: center;
+    order: 1;
+  }
+
+  .header-center {
+    order: 2;
+  }
+
+  .header-right {
+    justify-content: center;
+    order: 3;
+  }
+
+  .app-logo {
+    width: 60px;
+    height: 60px;
+  }
+
   .app-header h1 {
     font-size: 2rem;
+  }
+
+  .patch-version {
+    font-size: 0.8rem;
   }
 
   .hero-name {

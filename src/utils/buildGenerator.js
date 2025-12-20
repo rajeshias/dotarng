@@ -236,7 +236,8 @@ export function generateLateGameBuild(heroItems) {
     const bootOptions = [
       { ...heroBoot, cost: lateGameBoot?.cost || 0 },
       { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 },
-      { id: 'phase-boots', name: 'Phase Boots', cost: 1500 }
+      { id: 'phase-boots', name: 'Phase Boots', cost: 1500 },
+      { id: 'power-treads', name: 'Power Treads', cost: 1400 }
     ];
 
     const selectedBoot = bootOptions[Math.floor(Math.random() * bootOptions.length)];
@@ -245,10 +246,13 @@ export function generateLateGameBuild(heroItems) {
       isBoots: true
     });
   } else {
-    // Hero doesn't have late game boots - 50/50 between boots-of-travel and phase-boots
-    const fallbackBoots = Math.random() < 0.5
-      ? { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 }
-      : { id: 'phase-boots', name: 'Phase Boots', cost: 1500 };
+    // Hero doesn't have late game boots - randomly choose from fallback boots
+    const fallbackBootOptions = [
+      { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 },
+      { id: 'phase-boots', name: 'Phase Boots', cost: 1500 },
+      { id: 'power-treads', name: 'Power Treads', cost: 1400 }
+    ];
+    const fallbackBoots = fallbackBootOptions[Math.floor(Math.random() * fallbackBootOptions.length)];
 
     selectedItems.push({
       ...fallbackBoots,

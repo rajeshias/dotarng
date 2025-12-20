@@ -1,12 +1,17 @@
-# DotaRNG
+<div align="center">
+  <img src="public/logo.png" alt="DotaRNG Logo" width="200"/>
 
-> Random builds that won't get you reported
+  # DotaRNG
 
-A fun web application that generates random Dota 2 hero picks with viable item builds for early, mid, and late game phases.
+  > Random builds that won't get you reported
 
-## Live Demo
+  A fun web application that generates random Dota 2 hero picks with viable item builds for early, mid, and late game phases.
 
-**[https://dotarng-56b23.web.app/](https://dotarng-56b23.web.app/)**
+  [![Live Demo](https://img.shields.io/badge/demo-live-success?style=for-the-badge)](https://dotarng-56b23.web.app/)
+  [![Patch](https://img.shields.io/badge/patch-7.40-green?style=for-the-badge)](https://dotarng-56b23.web.app/)
+</div>
+
+---
 
 ## Features
 
@@ -60,7 +65,7 @@ DotaRNG/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/DotaRNG.git
+git clone https://github.com/rajeshias/DotaRNG.git
 cd DotaRNG
 ```
 
@@ -125,9 +130,6 @@ Item builds are curated for each hero based on:
 - Win rate statistics
 - Meta-game considerations
 
-## Version
-
-Current version: 0.0.1
 
 ## License
 
