@@ -1,0 +1,717 @@
+[
+    {
+        "id": "battle-fury",
+        "name": "Battle Fury",
+        "winRate": 48.452
+    },
+    {
+        "id": "power-treads",
+        "name": "Power Treads",
+        "winRate": 46.7479
+    },
+    {
+        "id": "black-king-bar",
+        "name": "Black King Bar",
+        "winRate": 51.2273
+    },
+    {
+        "id": "desolator",
+        "name": "Desolator",
+        "winRate": 53.7525
+    },
+    {
+        "id": "aghanims-shard",
+        "name": "Aghanim's Shard",
+        "winRate": 58.3936
+    },
+    {
+        "id": "abyssal-blade",
+        "name": "Abyssal Blade",
+        "winRate": 68.7076
+    },
+    {
+        "id": "satanic",
+        "name": "Satanic",
+        "winRate": 69.3831
+    },
+    {
+        "id": "skull-basher",
+        "name": "Skull Basher",
+        "winRate": 49.1155
+    },
+    {
+        "id": "magic-wand",
+        "name": "Magic Wand",
+        "winRate": 35.6157
+    },
+    {
+        "id": "vampiric",
+        "name": "Vampiric",
+        "winRate": 46.6512
+    },
+    {
+        "id": "sange-and-yasha",
+        "name": "Sange and Yasha",
+        "winRate": 56.3614
+    },
+    {
+        "id": "alert",
+        "name": "Alert",
+        "winRate": 45.9522
+    },
+    {
+        "id": "morbid-mask",
+        "name": "Morbid Mask",
+        "winRate": 37.1716
+    },
+    {
+        "id": "wraith-band",
+        "name": "Wraith Band",
+        "winRate": 32.9882
+    },
+    {
+        "id": "serrated-shiv",
+        "name": "Serrated Shiv",
+        "winRate": 46.8146
+    },
+    {
+        "id": "tough",
+        "name": "Tough",
+        "winRate": 44.9317
+    },
+    {
+        "id": "aghanims-scepter",
+        "name": "Aghanim's Scepter",
+        "winRate": 65.6683
+    },
+    {
+        "id": "orb-of-corrosion",
+        "name": "Orb of Corrosion",
+        "winRate": 36.814
+    },
+    {
+        "id": "nullifier",
+        "name": "Nullifier",
+        "winRate": 62.489
+    },
+    {
+        "id": "monkey-king-bar",
+        "name": "Monkey King Bar",
+        "winRate": 56.3074
+    },
+    {
+        "id": "mind-breaker",
+        "name": "Mind Breaker",
+        "winRate": 53.6089
+    },
+    {
+        "id": "giants-maul",
+        "name": "Giant's Maul",
+        "winRate": 53.3196
+    },
+    {
+        "id": "gunpowder-gauntlet",
+        "name": "Gunpowder Gauntlet",
+        "winRate": 47.0418
+    },
+    {
+        "id": "dust-of-appearance",
+        "name": "Dust of Appearance",
+        "winRate": 36.3247
+    },
+    {
+        "id": "phase-boots",
+        "name": "Phase Boots",
+        "winRate": 46.1082
+    },
+    {
+        "id": "brigands-blade",
+        "name": "Brigand's Blade",
+        "winRate": 40.9273
+    },
+    {
+        "id": "titanic",
+        "name": "Titanic",
+        "winRate": 52.4088
+    },
+    {
+        "id": "magic-stick",
+        "name": "Magic Stick",
+        "winRate": 33.7092
+    },
+    {
+        "id": "nemesis-curse",
+        "name": "Nemesis Curse",
+        "winRate": 48.4842
+    },
+    {
+        "id": "mithril-hammer",
+        "name": "Mithril Hammer",
+        "winRate": 10.2986
+    },
+    {
+        "id": "orb-of-blight",
+        "name": "Orb of Blight",
+        "winRate": 15.9601
+    },
+    {
+        "id": "brawny",
+        "name": "Brawny",
+        "winRate": 43.9304
+    },
+    {
+        "id": "ogre-axe",
+        "name": "Ogre Axe",
+        "winRate": 12.33
+    },
+    {
+        "id": "iron-branch",
+        "name": "Iron Branch",
+        "winRate": 32.6621
+    },
+    {
+        "id": "manta-style",
+        "name": "Manta Style",
+        "winRate": 58.6098
+    },
+    {
+        "id": "healing-lotus",
+        "name": "Healing Lotus",
+        "winRate": 41.7407
+    },
+    {
+        "id": "paladin-sword",
+        "name": "Paladin Sword",
+        "winRate": 51.6996
+    },
+    {
+        "id": "aegis-of-the-immortal",
+        "name": "Aegis of the Immortal",
+        "winRate": 98.9683
+    },
+    {
+        "id": "circlet",
+        "name": "Circlet",
+        "winRate": 33.5806
+    },
+    {
+        "id": "quelling-blade",
+        "name": "Quelling Blade",
+        "winRate": 25.6687
+    },
+    {
+        "id": "orb-of-destruction",
+        "name": "Orb of Destruction",
+        "winRate": 46.8377
+    },
+    {
+        "id": "linkens-sphere",
+        "name": "Linken's Sphere",
+        "winRate": 62.089
+    },
+    {
+        "id": "claymore",
+        "name": "Claymore",
+        "winRate": 38.2245
+    },
+    {
+        "id": "boots-of-travel",
+        "name": "Boots of Travel",
+        "winRate": 70.7617
+    },
+    {
+        "id": "vast",
+        "name": "Vast",
+        "winRate": 43.7744
+    },
+    {
+        "id": "crippling-crossbow",
+        "name": "Crippling Crossbow",
+        "winRate": 50.6474
+    },
+    {
+        "id": "magnifying-monocle",
+        "name": "Magnifying Monocle",
+        "winRate": 54.8053
+    },
+    {
+        "id": "divine-rapier",
+        "name": "Divine Rapier",
+        "winRate": 90.5649
+    },
+    {
+        "id": "ninja-gear",
+        "name": "Ninja Gear",
+        "winRate": 50.1994
+    },
+    {
+        "id": "boots-of-speed",
+        "name": "Boots of Speed",
+        "winRate": 32.1272
+    },
+    {
+        "id": "quickened",
+        "name": "Quickened",
+        "winRate": 45.8825
+    },
+    {
+        "id": "mystical",
+        "name": "Mystical",
+        "winRate": 44.554
+    },
+    {
+        "id": "great-healing-lotus",
+        "name": "Great Healing Lotus",
+        "winRate": 44.0865
+    },
+    {
+        "id": "belt-of-strength",
+        "name": "Belt of Strength",
+        "winRate": 15.0842
+    },
+    {
+        "id": "spark-of-courage",
+        "name": "Spark of Courage",
+        "winRate": 38.7379
+    },
+    {
+        "id": "yasha",
+        "name": "Yasha",
+        "winRate": 22.6662
+    },
+    {
+        "id": "vindicators-axe",
+        "name": "Vindicator's Axe",
+        "winRate": 48.3516
+    },
+    {
+        "id": "greater-healing-lotus",
+        "name": "Greater Healing Lotus",
+        "winRate": 47.177
+    },
+    {
+        "id": "pyrrhic-cloak",
+        "name": "Pyrrhic Cloak",
+        "winRate": 48.6202
+    },
+    {
+        "id": "clarity",
+        "name": "Clarity",
+        "winRate": 44.498
+    },
+    {
+        "id": "ancient-guardian",
+        "name": "Ancient Guardian",
+        "winRate": 53.7435
+    },
+    {
+        "id": "vampire-fangs",
+        "name": "Vampire Fangs",
+        "winRate": 47.5755
+    },
+    {
+        "id": "bloodthorn",
+        "name": "Bloodthorn",
+        "winRate": 64.9395
+    },
+    {
+        "id": "gale-guard",
+        "name": "Gale Guard",
+        "winRate": 42.9011
+    },
+    {
+        "id": "elven-tunic",
+        "name": "Elven Tunic",
+        "winRate": 49.4121
+    },
+    {
+        "id": "iron-talon",
+        "name": "Iron Talon",
+        "winRate": 34.7289
+    },
+    {
+        "id": "orchid-malevolence",
+        "name": "Orchid Malevolence",
+        "winRate": 38.8133
+    },
+    {
+        "id": "daedalus",
+        "name": "Daedalus",
+        "winRate": 65.8386
+    },
+    {
+        "id": "eye-of-skadi",
+        "name": "Eye of Skadi",
+        "winRate": 70.1934
+    },
+    {
+        "id": "butterfly",
+        "name": "Butterfly",
+        "winRate": 69.6518
+    },
+    {
+        "id": "poor-mans-shield",
+        "name": "Poor Man's Shield",
+        "winRate": 35.2954
+    },
+    {
+        "id": "crude",
+        "name": "Crude",
+        "winRate": 53.8598
+    },
+    {
+        "id": "roshans-banner",
+        "name": "Roshan's Banner",
+        "winRate": 62.3703
+    },
+    {
+        "id": "sange",
+        "name": "Sange",
+        "winRate": 32.6552
+    },
+    {
+        "id": "tango",
+        "name": "Tango",
+        "winRate": 26.6117
+    },
+    {
+        "id": "sentry-ward",
+        "name": "Sentry Ward",
+        "winRate": 26.9734
+    },
+    {
+        "id": "orb-of-venom",
+        "name": "Orb of Venom",
+        "winRate": 31.2154
+    },
+    {
+        "id": "javelin",
+        "name": "Javelin",
+        "winRate": 18.1684
+    },
+    {
+        "id": "observer-and-sentry-wards",
+        "name": "Observer and Sentry Wards",
+        "winRate": 23.9221
+    },
+    {
+        "id": "outworld-staff",
+        "name": "Outworld Staff",
+        "winRate": 51.3199
+    },
+    {
+        "id": "observer-ward",
+        "name": "Observer Ward",
+        "winRate": 27.6987
+    },
+    {
+        "id": "dormant-curio",
+        "name": "Dormant Curio",
+        "winRate": 40.8472
+    },
+    {
+        "id": "broadsword",
+        "name": "Broadsword",
+        "winRate": 11.3007
+    },
+    {
+        "id": "bracer",
+        "name": "Bracer",
+        "winRate": 34.473
+    },
+    {
+        "id": "moon-shard",
+        "name": "Moon Shard",
+        "winRate": 70.8721
+    },
+    {
+        "id": "khanda",
+        "name": "Khanda",
+        "winRate": 63.8923
+    },
+    {
+        "id": "chipped-vest",
+        "name": "Chipped Vest",
+        "winRate": 34.5275
+    },
+    {
+        "id": "enchanted-mango",
+        "name": "Enchanted Mango",
+        "winRate": 36.2258
+    },
+    {
+        "id": "mask-of-madness",
+        "name": "Mask of Madness",
+        "winRate": 37.8971
+    },
+    {
+        "id": "slippers-of-agility",
+        "name": "Slippers of Agility",
+        "winRate": 31.7585
+    },
+    {
+        "id": "stygian-desolator",
+        "name": "Stygian Desolator",
+        "winRate": 58.5899
+    },
+    {
+        "id": "ogre-seal-totem",
+        "name": "Ogre Seal Totem",
+        "winRate": 50.814
+    },
+    {
+        "id": "demon-edge",
+        "name": "Demon Edge",
+        "winRate": 26.1818
+    },
+    {
+        "id": "avianas-feather",
+        "name": "Aviana's Feather",
+        "winRate": 53.2852
+    },
+    {
+        "id": "vladmirs-offering",
+        "name": "Vladmir's Offering",
+        "winRate": 51.3454
+    },
+    {
+        "id": "boots-of-travel-2",
+        "name": "Boots of Travel 2",
+        "winRate": 66.9615
+    },
+    {
+        "id": "defiant-shell",
+        "name": "Defiant Shell",
+        "winRate": 53.7728
+    },
+    {
+        "id": "searing-signet",
+        "name": "Searing Signet",
+        "winRate": 34.281
+    },
+    {
+        "id": "trickster-cloak",
+        "name": "Trickster Cloak",
+        "winRate": 51.078
+    },
+    {
+        "id": "orb-of-frost",
+        "name": "Orb of Frost",
+        "winRate": 31.3702
+    },
+    {
+        "id": "essence-ring",
+        "name": "Essence Ring",
+        "winRate": 37.4014
+    },
+    {
+        "id": "blitz-knuckles",
+        "name": "Blitz Knuckles",
+        "winRate": 19.6085
+    },
+    {
+        "id": "blade-of-alacrity",
+        "name": "Blade of Alacrity",
+        "winRate": 25.9863
+    },
+    {
+        "id": "assault-cuirass",
+        "name": "Assault Cuirass",
+        "winRate": 71.4119
+    },
+    {
+        "id": "reaver",
+        "name": "Reaver",
+        "winRate": 33.8849
+    },
+    {
+        "id": "healing-salve",
+        "name": "Healing Salve",
+        "winRate": 36.0426
+    },
+    {
+        "id": "helm-of-iron-will",
+        "name": "Helm of Iron Will",
+        "winRate": 27.7388
+    },
+    {
+        "id": "diffusal-blade",
+        "name": "Diffusal Blade",
+        "winRate": 38.9991
+    },
+    {
+        "id": "gossamer-cape",
+        "name": "Gossamer Cape",
+        "winRate": 37.3274
+    },
+    {
+        "id": "crystalys",
+        "name": "Crystalys",
+        "winRate": 39.2753
+    },
+    {
+        "id": "smoke-of-deceit",
+        "name": "Smoke of Deceit",
+        "winRate": 38.5813
+    },
+    {
+        "id": "vambrace",
+        "name": "Vambrace",
+        "winRate": 48.0164
+    },
+    {
+        "id": "dragon-scale",
+        "name": "Dragon Scale",
+        "winRate": 44.9952
+    },
+    {
+        "id": "sisters-shroud",
+        "name": "Sister's Shroud",
+        "winRate": 37.0941
+    },
+    {
+        "id": "mana-draught",
+        "name": "Mana Draught",
+        "winRate": 36.0637
+    },
+    {
+        "id": "evolved",
+        "name": "Evolved",
+        "winRate": 56.0271
+    },
+    {
+        "id": "specialists-array",
+        "name": "Specialist's Array",
+        "winRate": 45.3491
+    },
+    {
+        "id": "infused-raindrops",
+        "name": "Infused Raindrops",
+        "winRate": 30.7908
+    },
+    {
+        "id": "ascetics-cap",
+        "name": "Ascetic's Cap",
+        "winRate": 54.9426
+    },
+    {
+        "id": "point-booster",
+        "name": "Point Booster",
+        "winRate": 40.2856
+    },
+    {
+        "id": "mage-slayer",
+        "name": "Mage Slayer",
+        "winRate": 47.6196
+    },
+    {
+        "id": "sacred-relic",
+        "name": "Sacred Relic",
+        "winRate": 33.6536
+    },
+    {
+        "id": "revenants-brooch",
+        "name": "Revenant's Brooch",
+        "winRate": 56.988
+    },
+    {
+        "id": "disperser",
+        "name": "Disperser",
+        "winRate": 65.0914
+    },
+    {
+        "id": "cornucopia",
+        "name": "Cornucopia",
+        "winRate": 19.3711
+    },
+    {
+        "id": "glimmer-cape",
+        "name": "Glimmer Cape",
+        "winRate": 50.8863
+    },
+    {
+        "id": "faerie-fire",
+        "name": "Faerie Fire",
+        "winRate": 33.9492
+    },
+    {
+        "id": "dezun-bloodrite",
+        "name": "Dezun Bloodrite",
+        "winRate": 52.3821
+    },
+    {
+        "id": "band-of-elvenskin",
+        "name": "Band of Elvenskin",
+        "winRate": 12.9863
+    },
+    {
+        "id": "pupils-gift",
+        "name": "Pupil's Gift",
+        "winRate": 46.9786
+    },
+    {
+        "id": "timeless",
+        "name": "Timeless",
+        "winRate": 50.7418
+    },
+    {
+        "id": "havoc-hammer",
+        "name": "Havoc Hammer",
+        "winRate": 53.2062
+    },
+    {
+        "id": "staff-of-wizardry",
+        "name": "Staff of Wizardry",
+        "winRate": 45.9475
+    },
+    {
+        "id": "mjollnir",
+        "name": "Mjollnir",
+        "winRate": 57.7136
+    },
+    {
+        "id": "occult-bracelet",
+        "name": "Occult Bracelet",
+        "winRate": 32.5253
+    },
+    {
+        "id": "hyperstone",
+        "name": "Hyperstone",
+        "winRate": 50.2432
+    },
+    {
+        "id": "jidi-pollen-bag",
+        "name": "Jidi Pollen Bag",
+        "winRate": 39.7801
+    },
+    {
+        "id": "ceremonial-robe",
+        "name": "Ceremonial Robe",
+        "winRate": 52.5374
+    },
+    {
+        "id": "cloak-of-flames",
+        "name": "Cloak of Flames",
+        "winRate": 47.9888
+    },
+    {
+        "id": "ring-of-health",
+        "name": "Ring of Health",
+        "winRate": 43.7609
+    },
+    {
+        "id": "audacious",
+        "name": "Audacious",
+        "winRate": 55.2057
+    },
+    {
+        "id": "maelstrom",
+        "name": "Maelstrom",
+        "winRate": 28.3195
+    },
+    {
+        "id": "cheese",
+        "name": "Cheese",
+        "winRate": 64.8654
+    }
+]
