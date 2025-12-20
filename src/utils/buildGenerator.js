@@ -115,27 +115,36 @@ export function generateMidGameBuild(lateGameBuild, heroItems) {
   lateGameBuild.forEach(lateItem => {
     if (lateItem.isBoots) {
       // Special case for boots
-      const lateGameBoot = lateGameItems.find(item => item.id === lateItem.id);
-
-      if (lateGameBoot && lateGameBoot.subItem) {
-        // Boot is from lateGame array, use its subItem directly
-        const midGameBoot = midGameItems.find(item => item.id === lateGameBoot.subItem);
+      // If late game boot is power-treads, keep it as power-treads in mid game
+      if (lateItem.id === 'power-treads') {
         selectedItems.push({
-          id: lateGameBoot.subItem,
-          name: lateGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-          cost: midGameBoot?.cost || 0
+          id: 'power-treads',
+          name: 'Power Treads',
+          cost: 1400
         });
       } else {
-        // Boot is boots-of-travel or phase-boots (not in lateGame or no subItem)
-        // Find it in midGame array and use its subItem
-        const midGameBoot = midGameItems.find(item => item.id === lateItem.id);
-        if (midGameBoot && midGameBoot.subItem) {
-          const subItem = midGameItems.find(item => item.id === midGameBoot.subItem);
+        const lateGameBoot = lateGameItems.find(item => item.id === lateItem.id);
+
+        if (lateGameBoot && lateGameBoot.subItem) {
+          // Boot is from lateGame array, use its subItem directly
+          const midGameBoot = midGameItems.find(item => item.id === lateGameBoot.subItem);
           selectedItems.push({
-            id: midGameBoot.subItem,
-            name: midGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-            cost: subItem?.cost || 0
+            id: lateGameBoot.subItem,
+            name: lateGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+            cost: midGameBoot?.cost || 0
           });
+        } else {
+          // Boot is boots-of-travel or phase-boots (not in lateGame or no subItem)
+          // Find it in midGame array and use its subItem
+          const midGameBoot = midGameItems.find(item => item.id === lateItem.id);
+          if (midGameBoot && midGameBoot.subItem) {
+            const subItem = midGameItems.find(item => item.id === midGameBoot.subItem);
+            selectedItems.push({
+              id: midGameBoot.subItem,
+              name: midGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+              cost: subItem?.cost || 0
+            });
+          }
         }
       }
     } else {
