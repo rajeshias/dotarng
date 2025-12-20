@@ -4,9 +4,9 @@
 
 A fun web application that generates random Dota 2 hero picks with viable item builds for early, mid, and late game phases.
 
-## Live Demo
+## Website Link
 
-**[https://dotarng-56b23.web.app/](https://dotarng-56b23.web.app/)**
+**[https://dotarng.com/](https://dotarng.com/)**
 
 ## Features
 
