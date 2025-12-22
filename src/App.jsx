@@ -1,38 +1,82 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { getAllHeroes, loadHeroItems } from './utils/dataLoader';
 import { generateLateGameBuild, generateMidGameBuild, generateEarlyGameBuild } from './utils/buildGenerator';
 import './App.css';
 
 function App() {
   const [heroes, setHeroes] = useState([]);
+  const [filteredHeroes, setFilteredHeroes] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  
   const [currentHero, setCurrentHero] = useState(null);
   const [currentBuild, setCurrentBuild] = useState(null);
   const [midGameBuild, setMidGameBuild] = useState(null);
   const [earlyGameBuild, setEarlyGameBuild] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const searchRef = useRef(null);
+  const heroShowcaseRef = useRef(null);
 
   // Load all heroes on mount
   useEffect(() => {
     async function loadHeroes() {
       const allHeroes = await getAllHeroes();
       setHeroes(allHeroes);
+      setFilteredHeroes(allHeroes);
     }
     loadHeroes();
   }, []);
 
-  // Generate random hero with random build
-  const generateRandomHeroAndBuild = async () => {
-    if (heroes.length === 0) return;
+  // Filter heroes when search changes
+  useEffect(() => {
+    if (searchTerm === '') {
+      setFilteredHeroes(heroes);
+    } else {
+      setFilteredHeroes(
+        heroes.filter(h => h.name.toLowerCase().includes(searchTerm.toLowerCase()))
+      );
+    }
+  }, [searchTerm, heroes]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [searchRef]);
+
+  // Handle scroll for hero showcase shrinking effect
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // CORE LOGIC: Reusable function to generate builds for a specific hero object
+  const generateBuildData = async (hero) => {
+    if (!hero) return;
     setLoading(true);
+    setSearchTerm(''); // Clear search
+    setIsDropdownOpen(false); // Close dropdown
 
     try {
-      // Pick random hero
-      const randomHero = heroes[Math.floor(Math.random() * heroes.length)];
-      setCurrentHero(randomHero);
+      setCurrentHero(hero); // Set hero immediately for UI feedback
 
       // Load hero items
-      const heroItems = await loadHeroItems(randomHero.path);
+      const heroItems = await loadHeroItems(hero.path);
 
       // Generate late game build
       const lateGameBuild = generateLateGameBuild(heroItems);
@@ -52,32 +96,21 @@ function App() {
     }
   };
 
-  // Generate new build for current hero
-  const generateNewBuildForHero = async () => {
-    if (!currentHero) return;
+  // Wrapper for random button
+  const generateRandomHeroAndBuild = () => {
+    if (heroes.length === 0) return;
+    const randomHero = heroes[Math.floor(Math.random() * heroes.length)];
+    generateBuildData(randomHero);
+  };
 
-    setLoading(true);
+  // Wrapper for manual select
+  const handleHeroSelect = (hero) => {
+    generateBuildData(hero);
+  };
 
-    try {
-      // Load hero items
-      const heroItems = await loadHeroItems(currentHero.path);
-
-      // Generate new late game build
-      const lateGameBuild = generateLateGameBuild(heroItems);
-      setCurrentBuild(lateGameBuild);
-
-      // Generate mid game build based on late game
-      const midBuild = generateMidGameBuild(lateGameBuild, heroItems);
-      setMidGameBuild(midBuild);
-
-      // Generate early game build based on mid game
-      const earlyBuild = generateEarlyGameBuild(midBuild, heroItems);
-      setEarlyGameBuild(earlyBuild);
-    } catch (error) {
-      console.error('Error generating build:', error);
-    } finally {
-      setLoading(false);
-    }
+  // Wrapper for "Try Different Build" (Current Hero)
+  const generateNewBuildForHero = () => {
+    if (currentHero) generateBuildData(currentHero);
   };
 
   return (
@@ -85,7 +118,7 @@ function App() {
       <header className="app-header">
         <div className="header-content">
           <div className="header-left">
-            <img src="/logo.png" alt="DotaRNG Logo" className="app-logo" />
+            <img src="/logo.png" alt="DotaRNG" className="app-logo" />
           </div>
           <div className="header-center">
             <h1>DotaRNG</h1>
@@ -108,116 +141,155 @@ function App() {
       </header>
 
       <main className="app-main">
-        <div className="primary-button-container">
+        
+        {/* NEW: Hero Selection Control Panel */}
+        <div className="control-panel">
+          <div className="search-wrapper" ref={searchRef}>
+            <div className="search-input-container">
+              <span className="search-icon">🔍</span>
+              <input 
+                type="text"
+                placeholder="Find a hero..."
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setIsDropdownOpen(true);
+                }}
+                onFocus={() => setIsDropdownOpen(true)}
+                className="hero-search-input"
+              />
+            </div>
+            
+            {isDropdownOpen && (
+              <ul className="hero-dropdown">
+                {filteredHeroes.length > 0 ? (
+                  filteredHeroes.map((hero) => (
+                    <li key={hero.id} onClick={() => handleHeroSelect(hero)}>
+                      <img 
+                        src={`https://www.dotabuff.com/assets/heroes/${hero.id}.jpg`} 
+                        alt="" 
+                        className="dropdown-hero-icon"
+                      />
+                      <span>{hero.name}</span>
+                    </li>
+                  ))
+                ) : (
+                  <li className="no-results">No heroes found</li>
+                )}
+              </ul>
+            )}
+          </div>
+
+          <div className="or-divider">
+            <span>OR</span>
+          </div>
+
           <button
-            className="btn btn-primary"
+            className="btn btn-primary btn-random"
             onClick={generateRandomHeroAndBuild}
             disabled={loading || heroes.length === 0}
           >
-             Random Hero + Build
+             <span className="dice-icon">🎲</span> I'm Feeling Lucky
           </button>
         </div>
 
+        {/* REWORKED: Hero Showcase Section */}
         {currentHero && (
-          <div className="hero-section">
-            <img
-              src={`https://www.dotabuff.com/assets/heroes/${currentHero.id}.jpg`}
-              alt={currentHero.name}
-              className="hero-image"
-              onError={(e) => {
-                e.target.src = 'https://via.placeholder.com/300x169?text=Hero+Image';
-              }}
-            />
-            <h2 className="hero-name">{currentHero.name}</h2>
+          <div
+            ref={heroShowcaseRef}
+            className={`hero-showcase ${isScrolled ? 'scrolled' : ''} ${isDropdownOpen ? 'dropdown-open' : ''}`}
+          >
+            <div className="hero-card-background"
+                 style={{backgroundImage: `url(https://www.dotabuff.com/assets/heroes/${currentHero.id}.jpg)`}}>
+            </div>
+            <div className="hero-card-content">
+              <div className="hero-avatar-frame">
+                <img
+                  src={`https://www.dotabuff.com/assets/heroes/${currentHero.id}.jpg`}
+                  alt={currentHero.name}
+                  className="hero-avatar"
+                  onError={(e) => {
+                    e.target.src = 'https://via.placeholder.com/300x169?text=Hero';
+                  }}
+                />
+              </div>
+              <div className="hero-info">
+                <h2 className="hero-name">{currentHero.name}</h2>
+                <span className="hero-role-tag">Build Generated</span>
+              </div>
+            </div>
           </div>
         )}
 
+        {/* Build Sections (Existing Logic, preserved) */}
         {earlyGameBuild && earlyGameBuild.length > 0 && (
-          <div className="builds-container">
+          <div className="builds-container fade-in">
+            {/* Early Game */}
             <div className="build-section">
               <h3 className="build-title">
                 Early Game <span className="gold-cost">{earlyGameBuild.reduce((sum, item) => sum + item.cost, 0)}g</span>
               </h3>
               <div className="items-grid">
                 {earlyGameBuild.map((item, index) => (
-                  <img
-                    key={index}
-                    src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
-                    alt={item.name}
-                    className="item-image"
-                    onError={(e) => {
-                      e.target.src = 'https://via.placeholder.com/88x64?text=Item';
-                    }}
-                  />
+                  <div key={index} className="item-slot" title={item.name}>
+                    <img
+                      src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
+                      alt={item.name}
+                      className="item-image"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
 
-            <img src="/assets/arrow.png" alt="arrow" className="arrow-icon" />
+            <div className="progression-arrow">➜</div>
 
+            {/* Mid Game */}
             <div className="build-section">
               <h3 className="build-title">
                 Mid Game <span className="gold-cost">{midGameBuild.reduce((sum, item) => sum + item.cost, 0)}g</span>
               </h3>
               <div className="items-grid">
                 {midGameBuild.map((item, index) => (
-                  <img
-                    key={index}
-                    src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
-                    alt={item.name}
-                    className="item-image"
-                    onError={(e) => {
-                      e.target.src = 'https://via.placeholder.com/88x64?text=Item';
-                    }}
-                  />
+                  <div key={index} className="item-slot" title={item.name}>
+                    <img
+                      src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
+                      alt={item.name}
+                      className="item-image"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
 
-            <img src="/assets/arrow.png" alt="arrow" className="arrow-icon" />
+            <div className="progression-arrow">➜</div>
 
+            {/* Late Game */}
             <div className="build-section">
               <h3 className="build-title">
                 Late Game <span className="gold-cost">{currentBuild.reduce((sum, item) => sum + item.cost, 0)}g</span>
               </h3>
               <div className="items-grid">
                 {currentBuild.map((item, index) => (
-                  <img
-                    key={index}
-                    src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
-                    alt={item.name}
-                    className="item-image"
-                    onError={(e) => {
-                      e.target.src = 'https://via.placeholder.com/88x64?text=Item';
-                    }}
-                  />
+                  <div key={index} className="item-slot" title={item.name}>
+                    <img
+                      src={`https://www.dotabuff.com/assets/items/${item.id}.jpg`}
+                      alt={item.name}
+                      className="item-image"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         )}
 
-        {currentBuild && currentBuild.length === 0 && (
-          <div className="no-items">
-            No late game items available for this hero. Try another hero!
-          </div>
-        )}
-
+        {/* Buttons / Footer */}
         <div className="secondary-button-container">
-          {currentBuild && currentBuild.length > 0 && (
-            <div className="win-rate-container">
-              <p className="predicted-win-rate">
-                Predicted Win Rate: <span className="win-rate-value">
-                  {(currentBuild.reduce((sum, item) => sum + (item.winRate || 0), 0) / currentBuild.length).toFixed(1)}%
-                </span>
-              </p>
-            </div>
-          )}
           {currentHero && (
             <button
               className="btn btn-secondary"
               onClick={generateNewBuildForHero}
-              disabled={loading}
             >
              Try a Different Build
             </button>

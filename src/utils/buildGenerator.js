@@ -1,15 +1,24 @@
 import { getLateGameItems, getMidGameItems, getEarlyGameItems } from './dataLoader';
 
+// Helper for shuffling
+function shuffleArray(array) {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+
 // Generate early game items based on mid game build
 export function generateEarlyGameBuild(midGameBuild, heroItems) {
   const earlyGameItems = getEarlyGameItems();
   const midGameItems = getMidGameItems();
 
   const selectedItems = [];
-  const removedItems = [];  // Track items we've intentionally removed
+  const removedItems = []; 
   let totalCost = 0;
 
-  // Helper function to try adding mid game subItems
   const tryAddMidGameSubItems = () => {
     for (const midItem of midGameBuild) {
       if (selectedItems.length >= 6) break;
@@ -20,14 +29,12 @@ export function generateEarlyGameBuild(midGameBuild, heroItems) {
         const earlyGameItem = earlyGameItems.find(item => item.id === midGameItem.subItem);
 
         if (earlyGameItem) {
-          // Check if already added or removed
           const alreadyAdded = selectedItems.some(item => item.id === midGameItem.subItem);
           const wasRemoved = removedItems.includes(midGameItem.subItem);
           if (alreadyAdded || wasRemoved) continue;
 
           const newCost = totalCost + earlyGameItem.cost;
 
-          // Only add if within 600 gold budget
           if (newCost <= 600) {
             selectedItems.push({
               id: midGameItem.subItem,
@@ -41,54 +48,45 @@ export function generateEarlyGameBuild(midGameBuild, heroItems) {
     }
   };
 
-  // First pass: Process each mid game item to get its early game precursor
   tryAddMidGameSubItems();
 
-  // 50-50 chance to remove boots-of-speed if present (to allow more items)
+  // 50-50 chance to remove boots-of-speed
   const bootsOfSpeedIndex = selectedItems.findIndex(item => item.id === 'boots-of-speed');
   if (bootsOfSpeedIndex !== -1 && Math.random() < 0.5) {
     const bootsOfSpeed = selectedItems[bootsOfSpeedIndex];
     selectedItems.splice(bootsOfSpeedIndex, 1);
     totalCost -= bootsOfSpeed.cost;
-    removedItems.push('boots-of-speed');  // Track that we removed it
-
-    // Retry adding mid game subItems after freeing up budget
+    removedItems.push('boots-of-speed');
     tryAddMidGameSubItems();
   }
 
-  // Fill remaining slots with hero's early game items first
+  // Fill remaining slots
   if (selectedItems.length < 6) {
     const earlyGameItemIds = earlyGameItems.map(item => item.id);
     const selectedItemIds = selectedItems.map(item => item.id);
 
     const availableHeroEarlyGameItems = heroItems.filter(item =>
       earlyGameItemIds.includes(item.id) &&
-      !selectedItemIds.includes(item.id) // Don't duplicate
+      !selectedItemIds.includes(item.id)
     );
 
     const shuffled = shuffleArray([...availableHeroEarlyGameItems]);
 
-    // Try to add early game items, skip those we can't afford
     for (const item of shuffled) {
       if (selectedItems.length >= 6) break;
 
       const earlyGameItem = earlyGameItems.find(eg => eg.id === item.id);
       if (earlyGameItem) {
         const newCost = totalCost + earlyGameItem.cost;
-
         if (newCost <= 600) {
-          selectedItems.push({
-            ...item,
-            cost: earlyGameItem.cost
-          });
+          selectedItems.push({ ...item, cost: earlyGameItem.cost });
           totalCost = newCost;
         }
-        // If can't afford, skip and try next item (don't break!)
       }
     }
   }
 
-  // Fill remaining slots with iron-branch if we can afford it
+  // Iron branch filler
   const ironBranch = earlyGameItems.find(item => item.id === 'iron-branch');
   if (ironBranch) {
     while (selectedItems.length < 6 && totalCost + ironBranch.cost <= 600) {
@@ -104,132 +102,154 @@ export function generateEarlyGameBuild(midGameBuild, heroItems) {
   return selectedItems;
 }
 
-// Generate mid game items based on late game build
 export function generateMidGameBuild(lateGameBuild, heroItems) {
   const midGameItems = getMidGameItems();
   const lateGameItems = getLateGameItems();
 
   const selectedItems = [];
+  const addedItemIds = new Set();
 
-  // Process each late game item to get its mid game precursor
+  // Helper to safely add item
+  const addMidItem = (id, name, cost, originalItem = null) => {
+    if (addedItemIds.has(id)) return;
+
+    selectedItems.push({ 
+        id, 
+        name, 
+        cost,
+        ...(originalItem ? { ...originalItem } : {}) 
+    });
+    addedItemIds.add(id);
+  };
+
+  // Process each late game item
   lateGameBuild.forEach(lateItem => {
+    // --- BOOTS LOGIC ---
     if (lateItem.isBoots) {
-      // Special case for boots
-      // If late game boot is power-treads, keep it as power-treads in mid game
-      if (lateItem.id === 'power-treads') {
-        selectedItems.push({
-          id: 'power-treads',
-          name: 'Power Treads',
-          cost: 1400
-        });
-      } else {
-        const lateGameBoot = lateGameItems.find(item => item.id === lateItem.id);
-
-        if (lateGameBoot && lateGameBoot.subItem) {
-          // Boot is from lateGame array, use its subItem directly
-          const midGameBoot = midGameItems.find(item => item.id === lateGameBoot.subItem);
-          selectedItems.push({
-            id: lateGameBoot.subItem,
-            name: lateGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-            cost: midGameBoot?.cost || 0
-          });
+      if (lateItem.id === 'boots-of-travel' || lateItem.id === 'boots-of-travel-2') {
+        // 50/50 Chance for Treads or Brown Boots
+        if (Math.random() < 0.5) {
+          addMidItem('power-treads', 'Power Treads', 1400);
         } else {
-          // Boot is boots-of-travel or phase-boots (not in lateGame or no subItem)
-          // Find it in midGame array and use its subItem
-          const midGameBoot = midGameItems.find(item => item.id === lateItem.id);
-          if (midGameBoot && midGameBoot.subItem) {
-            const subItem = midGameItems.find(item => item.id === midGameBoot.subItem);
-            selectedItems.push({
-              id: midGameBoot.subItem,
-              name: midGameBoot.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-              cost: subItem?.cost || 0
-            });
-          }
+          addMidItem('boots-of-speed', 'Boots Of Speed', 500);
+        }
+      } else if (lateItem.id === 'guardian-greaves') {
+        addMidItem('arcane-boots', 'Arcane Boots', 1400);
+      } else if (lateItem.id === 'boots-of-bearing') {
+        addMidItem('tranquil-boots', 'Tranquil Boots', 900);
+      } else {
+        addMidItem(lateItem.id, lateItem.name, lateItem.cost);
+      }
+    } 
+    // --- SPECIFIC RADIANCE LOGIC ---
+    // Force Radiance into midgame if present late game
+    else if (lateItem.id === 'radiance') {
+      addMidItem('radiance', 'Radiance', 4700); 
+    }
+    // --- STANDARD ITEM LOGIC ---
+    else {
+      const lateGameItem = lateGameItems.find(item => item.id === lateItem.id);
+      
+      // 1. Direct match (Item exists in both mid and late)
+      const directMidMatch = midGameItems.find(m => m.id === lateItem.id);
+      
+      if (directMidMatch && !lateGameItem?.subItem) {
+         addMidItem(lateItem.id, lateItem.name, directMidMatch.cost);
+      }
+      // 2. Sub-item match
+      else if (lateGameItem && lateGameItem.subItem) {
+        const midGameItem = midGameItems.find(item => item.id === lateGameItem.subItem);
+        if (midGameItem) {
+            addMidItem(
+                lateGameItem.subItem,
+                lateGameItem.subItem.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+                midGameItem.cost
+            );
         }
       }
-    } else {
-      // Non-boot items
-      const lateGameItem = lateGameItems.find(item => item.id === lateItem.id);
-      if (lateGameItem && lateGameItem.subItem) {
-        const midGameItem = midGameItems.find(item => item.id === lateGameItem.subItem);
-        selectedItems.push({
-          id: lateGameItem.subItem,
-          name: lateGameItem.subItem.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
-          cost: midGameItem?.cost || 0
-        });
-      }
-      // If no subItem, skip
     }
   });
 
-  // Fill remaining slots if less than 6
+  // --- FILL REMAINING SLOTS WITH RANDOM QUANTITY LOGIC ---
   if (selectedItems.length < 6) {
-    const midGameItemIds = midGameItems.map(item => item.id);
-    const selectedItemIds = selectedItems.map(item => item.id);
+    const currentCount = selectedItems.length;
+    const remainingSlots = 6 - currentCount;
 
-    // Filter out boots when filling remaining slots
+    // Roll a die: How many of the remaining slots should we fill?
+    // e.g., if 3 slots left, Random(0 to 3).
+    const slotsToFill = Math.floor(Math.random() * (remainingSlots + 1));
+    const finalTargetCount = currentCount + slotsToFill;
+
+    const midGameItemIds = midGameItems.map(item => item.id);
+    const selectedItemIds = Array.from(addedItemIds);
+
+    // Filter available hero items
     const availableHeroMidGameItems = heroItems.filter(item => {
       const midGameItem = midGameItems.find(mg => mg.id === item.id);
       return midGameItemIds.includes(item.id) &&
-             !selectedItemIds.includes(item.id) && // Don't duplicate
-             (!midGameItem || midGameItem.isBoots !== true); // Exclude boots
+             !selectedItemIds.includes(item.id) &&
+             (!midGameItem || midGameItem.isBoots !== true); 
     });
 
     const shuffled = shuffleArray([...availableHeroMidGameItems]);
-    const needed = 6 - selectedItems.length;
+    
+    for (const item of shuffled) {
+      // STOP if we reached our randomly decided target count
+      if (selectedItems.length >= finalTargetCount) break;
 
-    for (let i = 0; i < needed && i < shuffled.length; i++) {
-      const midGameItem = midGameItems.find(mg => mg.id === shuffled[i].id);
-      selectedItems.push({
-        ...shuffled[i],
-        cost: midGameItem?.cost || 0
-      });
+      const midGameItem = midGameItems.find(mg => mg.id === item.id);
+      if (!addedItemIds.has(item.id)) {
+          addMidItem(item.id, item.name, midGameItem?.cost || 0, item);
+      }
     }
   }
 
-  // Take only first 6 items
-  const finalItems = selectedItems.slice(0, 6);
+  const finalItems = selectedItems; // No slice needed because we controlled the loop limit
 
-  // Sort: boots first, then non-boots by ascending cost
-  const boots = finalItems.filter(item => item.id.includes('boots') || item.id.includes('greaves'));
-  const nonBoots = finalItems.filter(item => !item.id.includes('boots') && !item.id.includes('greaves'));
+  // --- SORTING LOGIC ---
+  
+  // 1. Isolate Boots
+  const boots = finalItems.filter(item => 
+    ['boots-of-speed', 'power-treads', 'phase-boots', 'arcane-boots', 'tranquil-boots', 'guardian-greaves', 'boots-of-travel'].includes(item.id)
+  );
 
-  // Sort non-boots by cost (ascending)
-  nonBoots.sort((a, b) => a.cost - b.cost);
+  // 2. Isolate Radiance
+  const radiance = finalItems.filter(item => item.id === 'radiance');
 
-  return [...boots, ...nonBoots];
+  // 3. Isolate everything else
+  const others = finalItems.filter(item => 
+    !boots.includes(item) && item.id !== 'radiance'
+  );
+
+  // 4. Sort 'others' by cost (Cheap -> Expensive)
+  others.sort((a, b) => a.cost - b.cost);
+
+  // 5. Combine: Boots -> Radiance -> Others
+  return [...boots, ...radiance, ...others];
 }
 
 // Generate late game items (6 items, exactly one boot)
 export function generateLateGameBuild(heroItems) {
   const lateGameItems = getLateGameItems();
 
-  // Get all late game boots and non-boots
   const allLateGameBoots = lateGameItems.filter(item => item.isBoots === true);
   const allLateGameNonBoots = lateGameItems.filter(item => item.isBoots !== true);
 
   const lateGameBootIds = allLateGameBoots.map(item => item.id);
   const nonBootIds = allLateGameNonBoots.map(item => item.id);
 
-  // Filter hero items that are late game boots
-  const availableHeroBootItems = heroItems.filter(item =>
-    lateGameBootIds.includes(item.id)
-  );
+  const availableHeroBootItems = heroItems.filter(item => lateGameBootIds.includes(item.id));
+  const availableHeroNonBootItems = heroItems.filter(item => nonBootIds.includes(item.id));
 
-  // Filter hero items that are non-boot late game items
-  const availableHeroNonBootItems = heroItems.filter(item =>
-    nonBootIds.includes(item.id)
-  );
-
-  if (availableHeroNonBootItems.length === 0) {
-    return null; // No valid non-boot items for this hero
+  // If no valid items found at all, return empty or null
+  if (availableHeroNonBootItems.length === 0 && availableHeroBootItems.length === 0) {
+     // Fallback to purely random if absolutely no hero items match? 
+     // For now, let's assume we proceed.
   }
 
   const selectedItems = [];
 
-  // Add exactly one boot
   if (availableHeroBootItems.length > 1) {
-    // Hero has multiple late game boots - pick one randomly
     const randomBoot = availableHeroBootItems[Math.floor(Math.random() * availableHeroBootItems.length)];
     const lateGameBoot = allLateGameBoots.find(boot => boot.id === randomBoot.id);
     selectedItems.push({
@@ -238,53 +258,40 @@ export function generateLateGameBuild(heroItems) {
       isBoots: true
     });
   } else if (availableHeroBootItems.length === 1) {
-    // Hero has exactly one late game boot - shuffle between it, boots-of-travel, and phase-boots
     const heroBoot = availableHeroBootItems[0];
     const lateGameBoot = allLateGameBoots.find(boot => boot.id === heroBoot.id);
 
+    // Only suggest upgrades or the specific late game boot the hero wants
     const bootOptions = [
       { ...heroBoot, cost: lateGameBoot?.cost || 0 },
       { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 },
-      { id: 'phase-boots', name: 'Phase Boots', cost: 1500 },
-      { id: 'power-treads', name: 'Power Treads', cost: 1400 }
+      { id: 'boots-of-travel-2', name: 'Boots Of Travel 2', cost: 4500 }
     ];
 
     const selectedBoot = bootOptions[Math.floor(Math.random() * bootOptions.length)];
-    selectedItems.push({
-      ...selectedBoot,
-      isBoots: true
-    });
+    selectedItems.push({ ...selectedBoot, isBoots: true });
   } else {
-    // Hero doesn't have late game boots - randomly choose from fallback boots
-    const fallbackBootOptions = [
-      { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 },
-      { id: 'phase-boots', name: 'Phase Boots', cost: 1500 },
-      { id: 'power-treads', name: 'Power Treads', cost: 1400 }
-    ];
-    const fallbackBoots = fallbackBootOptions[Math.floor(Math.random() * fallbackBootOptions.length)];
-
+    // Hero has no preferred LATE GAME boots
     selectedItems.push({
-      ...fallbackBoots,
+      id: 'boots-of-travel', 
+      name: 'Boots Of Travel', 
+      cost: 2500,
       isBoots: true
     });
   }
 
-  // Fill remaining 5 slots with non-boot items from hero's items
   const shuffledNonBoots = shuffleArray([...availableHeroNonBootItems]);
-
   let hasBlink = false;
 
   for (let i = 0; i < shuffledNonBoots.length && selectedItems.length < 6; i++) {
     const item = shuffledNonBoots[i];
     const lateGameItem = allLateGameNonBoots.find(lg => lg.id === item.id);
 
-    // Check if this is a blink item (subItem is blink-dagger)
-    const isBlink = lateGameItem?.subItem === 'blink-dagger';
+    // Skip if item not found in late game list (double check)
+    if (!lateGameItem) continue;
 
-    // Skip if we already have a blink item
-    if (isBlink && hasBlink) {
-      continue;
-    }
+    const isBlink = lateGameItem?.subItem === 'blink-dagger';
+    if (isBlink && hasBlink) continue;
 
     selectedItems.push({
       ...item,
@@ -292,27 +299,13 @@ export function generateLateGameBuild(heroItems) {
       isBoots: false
     });
 
-    if (isBlink) {
-      hasBlink = true;
-    }
+    if (isBlink) hasBlink = true;
   }
 
-  // Sort: boots first, then non-boots by ascending cost
+  // Sort
   const boots = selectedItems.filter(item => item.isBoots === true);
   const nonBoots = selectedItems.filter(item => item.isBoots !== true);
-
-  // Sort non-boots by cost (ascending)
   nonBoots.sort((a, b) => a.cost - b.cost);
 
   return [...boots, ...nonBoots];
-}
-
-// Shuffle array helper
-function shuffleArray(array) {
-  const newArray = [...array];
-  for (let i = newArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-  }
-  return newArray;
 }

@@ -44,17 +44,17 @@
     {
       "id": "manta-style",
       "cost": 4650,
-      "subItem": ""
+      "subItem": "yasha"
     },
     {
       "id": "yasha-and-kaya",
       "cost": 4200,
-      "subItem": "kaya"
+      "subItem": "yasha"
     },
     {
       "id": "sange-and-yasha",
       "cost": 4200,
-      "subItem": ""
+      "subItem": "sange"
     },
     {
       "id": "kaya-and-sange",
@@ -149,7 +149,7 @@
     {
       "id": "linkens-sphere",
       "cost": 4800,
-      "subItem": ""
+      "subItem": "perseverance"
     },
     {
       "id": "eye-of-skadi",
@@ -184,7 +184,7 @@
     {
       "id": "lotus-orb",
       "cost": 3850,
-      "subItem": ""
+      "subItem": "perseverance"
     },
     {
       "id": "eternal-shroud",
@@ -232,16 +232,6 @@
       "subItem": "vanguard"
     },
     {
-      "id": "aether-lens",
-      "cost": 2275,
-      "subItem": "void-stone"
-    },
-    {
-      "id": "armlet-of-mordiggian",
-      "cost": 2500,
-      "subItem": ""
-    },
-    {
       "id": "blade-mail",
       "cost": 2300,
       "subItem": ""
@@ -281,7 +271,7 @@
     {
       "id": "vladmirs-offering",
       "cost": 2200,
-      "subItem": "voodoo-mask"
+      "subItem": "morbid-mask"
     },
     {
       "id": "boots-of-travel-2",
@@ -298,11 +288,6 @@
       "id": "spirit-vessel",
       "cost": 2725,
       "subItem": "urn-of-shadows"
-    },
-    {
-      "id": "mask-of-madness",
-      "cost": 1900,
-      "subItem": "morbid-mask"
     },
     {
       "id": "holy-locket",
@@ -515,11 +500,6 @@
       "subItem": ""
     },
     {
-      "id": "oblivion-staff",
-      "cost": 1625,
-      "subItem": "sages-mask"
-    },
-    {
       "id": "phase-boots",
       "cost": 1500,
       "subItem": "boots-of-speed",
@@ -589,6 +569,21 @@
     {
       "id": "dust-of-appearance",
       "cost": 80,
+      "subItem": ""
+    },
+    {
+      "id": "mask-of-madness",
+      "cost": 1900,
+      "subItem": "morbid-mask"
+    },
+    {
+      "id": "armlet-of-mordiggian",
+      "cost": 2500,
+      "subItem": ""
+    },
+    {
+      "id": "aether-lens",
+      "cost": 2275,
       "subItem": ""
     }
   ],
