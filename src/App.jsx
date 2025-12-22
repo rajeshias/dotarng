@@ -286,6 +286,15 @@ function App() {
 
         {/* Buttons / Footer */}
         <div className="secondary-button-container">
+            {currentBuild && currentBuild.length > 0 && (
+            <div className="win-rate-container">
+              <p className="predicted-win-rate">
+                Predicted Win Rate: <span className="win-rate-value">
+                  {(currentBuild.reduce((sum, item) => sum + (item.winRate || 0), 0) / currentBuild.length).toFixed(1)}%
+                </span>
+              </p>
+            </div>
+          )}
           {currentHero && (
             <button
               className="btn btn-secondary"
