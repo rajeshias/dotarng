@@ -264,8 +264,8 @@ export function generateLateGameBuild(heroItems) {
     // Only suggest upgrades or the specific late game boot the hero wants
     const bootOptions = [
       { ...heroBoot, cost: lateGameBoot?.cost || 0 },
-      { id: 'boots-of-travel', name: 'Boots Of Travel', cost: 2500 },
-      { id: 'boots-of-travel-2', name: 'Boots Of Travel 2', cost: 4500 }
+      { id: 'boots-of-travel', name: 'Boots Of Travel', cost: lateGameItems.find(i => i.id === 'boots-of-travel')?.cost || 2500 },
+      { id: 'boots-of-travel-2', name: 'Boots Of Travel 2', cost: lateGameItems.find(i => i.id === 'boots-of-travel-2')?.cost || 4500 }
     ];
 
     const selectedBoot = bootOptions[Math.floor(Math.random() * bootOptions.length)];
