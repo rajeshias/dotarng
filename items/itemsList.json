@@ -23,12 +23,12 @@
     },
     {
       "id": "bloodthorn",
-      "cost": 6625,
+      "cost": 6250,
       "subItem": "orchid-malevolence"
     },
     {
       "id": "butterfly",
-      "cost": 5450,
+      "cost": 5000,
       "subItem": ""
     },
     {
@@ -48,22 +48,22 @@
     },
     {
       "id": "yasha-and-kaya",
-      "cost": 4200,
+      "cost": 4000,
       "subItem": "yasha"
     },
     {
       "id": "sange-and-yasha",
-      "cost": 4200,
+      "cost": 4000,
       "subItem": "sange"
     },
     {
       "id": "kaya-and-sange",
-      "cost": 4200,
+      "cost": 4000,
       "subItem": "kaya"
     },
     {
       "id": "monkey-king-bar",
-      "cost": 4700,
+      "cost": 5000,
       "subItem": "javelin"
     },
     {
@@ -72,13 +72,13 @@
       "subItem": ""
     },
     {
-      "id": "daedelus",
+      "id": "daedalus",
       "cost": 5100,
       "subItem": "crystalys"
     },
     {
       "id": "heavens-halberd",
-      "cost": 2600,
+      "cost": 2400,
       "subItem": "vanguard"
     },
     {
@@ -88,7 +88,7 @@
     },
     {
       "id": "abyssal-blade",
-      "cost": 6250,
+      "cost": 6150,
       "subItem": "skull-basher"
     },
     {
@@ -118,12 +118,12 @@
     },
     {
       "id": "hurricane-pike",
-      "cost": 4450,
+      "cost": 4550,
       "subItem": "dragon-lance"
     },
     {
       "id": "nullifier",
-      "cost": 4375,
+      "cost": 4350,
       "subItem": ""
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "id": "mage-slayer",
-      "cost": 2800,
+      "cost": 3100,
       "subItem": "cloak"
     },
     {
@@ -158,12 +158,12 @@
     },
     {
       "id": "shivas-guard",
-      "cost": 5175,
+      "cost": 4500,
       "subItem": "veil-of-discord"
     },
     {
       "id": "bloodstone",
-      "cost": 4350,
+      "cost": 4700,
       "subItem": "voodoo-mask"
     },
     {
@@ -173,7 +173,7 @@
     },
     {
       "id": "octarine-core",
-      "cost": 4900,
+      "cost": 5100,
       "subItem": ""
     },
     {
@@ -188,7 +188,7 @@
     },
     {
       "id": "eternal-shroud",
-      "cost": 3700,
+      "cost": 3900,
       "subItem": "cloak"
     },
     {
@@ -233,12 +233,12 @@
     },
     {
       "id": "blade-mail",
-      "cost": 2300,
+      "cost": 2350,
       "subItem": ""
     },
     {
       "id": "meteor-hammer",
-      "cost": 2850,
+      "cost": 2750,
       "subItem": "kaya"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "id": "guardian-greaves",
-      "cost": 4300,
+      "cost": 4350,
       "subItem": "arcane-boots",
       "isBoots": true
     },
@@ -293,6 +293,10 @@
       "id": "holy-locket",
       "cost": 2250,
       "subItem": "magic-wand"
+    },
+    {
+      "id": "dagon",
+      "cost": 3000
     }
   ],
   "midGame": [
@@ -318,7 +322,7 @@
     },
     {
       "id": "kaya",
-      "cost": 2100,
+      "cost": 2000,
       "subItem": "robe-of-the-magi"
     },
     {
@@ -338,12 +342,12 @@
     },
     {
       "id": "yasha",
-      "cost": 2100,
+      "cost": 2000,
       "subItem": "band-of-elvenskin"
     },
     {
       "id": "sange",
-      "cost": 2100,
+      "cost": 2000,
       "subItem": "belt-of-strength"
     },
     {
@@ -378,12 +382,12 @@
     },
     {
       "id": "dragon-lance",
-      "cost": 1900,
+      "cost": 2000,
       "subItem": "belt-of-strength"
     },
     {
       "id": "cloak",
-      "cost": 800,
+      "cost": 900,
       "subItem": ""
     },
     {
@@ -398,7 +402,7 @@
     },
     {
       "id": "veil-of-discord",
-      "cost": 1725,
+      "cost": 1700,
       "subItem": "circlet"
     },
     {
@@ -449,7 +453,7 @@
     },
     {
       "id": "arcane-boots",
-      "cost": 1400,
+      "cost": 1500,
       "subItem": "boots-of-speed",
       "isBoots": true
     },
@@ -486,12 +490,12 @@
     },
     {
       "id": "pavise",
-      "cost": 1400,
+      "cost": 1250,
       "subItem": "ring-of-protection"
     },
     {
       "id": "urn-of-shadows",
-      "cost": 825,
+      "cost": 875,
       "subItem": "circlet"
     },
     {
@@ -501,7 +505,7 @@
     },
     {
       "id": "phase-boots",
-      "cost": 1500,
+      "cost": 1450,
       "subItem": "boots-of-speed",
       "isBoots": true
     },
@@ -513,12 +517,12 @@
     },
     {
       "id": "falcon-blade",
-      "cost": 1175,
+      "cost": 1125,
       "subItem": "sages-mask"
     },
     {
       "id": "orb-of-corrosion",
-      "cost": 1050,
+      "cost": 880,
       "subItem": "orb-of-frost"
     },
     {
@@ -573,7 +577,7 @@
     },
     {
       "id": "mask-of-madness",
-      "cost": 1900,
+      "cost": 1800,
       "subItem": "morbid-mask"
     },
     {
@@ -583,8 +587,28 @@
     },
     {
       "id": "aether-lens",
-      "cost": 2275,
+      "cost": 2100,
       "subItem": ""
+    },
+    {
+      "id": "claymore",
+      "cost": 1350
+    },
+    {
+      "id": "ultimate-orb",
+      "cost": 2800
+    },
+    {
+      "id": "oblivion-staff",
+      "cost": 1625
+    },
+    {
+      "id": "talisman-of-evasion",
+      "cost": 1300
+    },
+    {
+      "id": "specialists-array",
+      "cost": 2550
     }
   ],
   "earlyGame": [
@@ -667,7 +691,7 @@
     },
     {
       "id": "chainmail",
-      "cost": 550
+      "cost": 500
     },
     {
       "id": "ring-of-regen",
@@ -720,6 +744,14 @@
     {
       "id": "smoke-of-deceit",
       "cost": 50
+    },
+    {
+      "id": "tiara-of-selemene",
+      "cost": 1700
+    },
+    {
+      "id": "broadsword",
+      "cost": 1000
     }
   ]
 }
