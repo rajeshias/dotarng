@@ -125,7 +125,7 @@ function App() {
             <p>Random builds that won't get you reported</p>
           </div>
           <div className="header-right">
-            <span className="patch-version">Patch 7.40</span>
+            <span className="patch-version">Patch 7.42a</span>
             <a
               href="https://github.com/rajeshias/DotaRNG"
               target="_blank"
@@ -209,7 +209,7 @@ function App() {
                   alt={currentHero.name}
                   className="hero-avatar"
                   onError={(e) => {
-                    e.target.src = 'https://via.placeholder.com/300x169?text=Hero';
+                    e.currentTarget.style.display = "none";
                   }}
                 />
               </div>
